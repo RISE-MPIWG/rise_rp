@@ -20,7 +20,7 @@
 #
 
 class Collection < ApplicationRecord
-
+  include UuidFindable
   default_scope { order(name: :asc) }
 
   has_many :resources, inverse_of: :collection, dependent: :delete_all
