@@ -1,5 +1,7 @@
 # RISE Resource Provider Application
 
+> **Project status: retired.** The [RISE & SHINE project](https://www.mpiwg-berlin.mpg.de/research/projects/rise-and-shine-research-infrastructure-study-eurasia) at the Max Planck Institute for the History of Science (MPIWG) has ended. This repository is kept for reference and is no longer maintained: issues and pull requests will not be answered. The hosted RISE services at `rise.mpiwg-berlin.mpg.de` may no longer be available.
+
 This application allows you to maintain collections, resources, sections and 
 content units and make them available through a SHINE-compatible api. It relies on docker for development as well as for deployment.
 
@@ -36,4 +38,13 @@ although you might need to have access to fresh builds of the images required by
 
 ## Usage
 
-The RISE Resource Provider Reference Implementation allows its users to securely host and serve textual data and connect it to the RISE & SHINE Infrastructure. For more information about this piece of software, please contact the RISE & SHINE Team at swang@mpiwg-berlin.mpg.de.
+The RISE Resource Provider Reference Implementation allows its users to securely host and serve textual data and connect it to the RISE & SHINE Infrastructure.
+
+## Known issues
+
+- **`bundle install` fails as is.** `Gemfile.lock` pins `mimemagic` 0.3.3, which was removed from rubygems.org in 2021. To rebuild the app, update to `mimemagic` >= 0.3.10 (this needs the `shared-mime-info` package in the Docker image) and run `bundle update mimemagic`.
+- **Secrets.** The Rails `secret_key_base` is read from the `SECRET_KEY_BASE` environment variable and is no longer kept in the repository. For a production deployment, copy `.production.env.example` to `.production.env` (which git ignores) and fill it in. Generate the key with `bundle exec rake secret`.
+
+## License
+
+The source code in this repository is released under the [MIT License](LICENSE). Copyright (c) 2017-2020 Max Planck Institute for the History of Science.

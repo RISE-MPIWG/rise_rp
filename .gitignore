@@ -8,3 +8,4 @@ docker_containers/production/nginx/rise-rp.*
 *.pem
 *.key
 .env
+.production.env
